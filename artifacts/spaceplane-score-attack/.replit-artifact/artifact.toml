@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Spaceplane Score Attack"
+description = "A fast arcade space shooter where one pilot flies a spaceplane, holds Space to fire, dodges enemy waves, and earns a higher score by shooting more targets."
+version = "1.0.0"
+id = "artifacts/spaceplane-score-attack"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23943
+
+[services.development]
+run = "pnpm --filter @workspace/spaceplane-score-attack run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/spaceplane-score-attack", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/spaceplane-score-attack/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23943"
+BASE_PATH = "/"
