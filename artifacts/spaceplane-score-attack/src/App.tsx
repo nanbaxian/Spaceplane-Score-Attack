@@ -201,8 +201,8 @@ function App() {
   };
 
   const shareScore = () => {
-    const text = `I scored ${hud.score.toLocaleString()} in Spaceplane Score Attack.`;
-    if (navigator.share) navigator.share({ title: "Spaceplane Score Attack", text }).catch(() => undefined);
+    const text = `I scored ${hud.score.toLocaleString()} in Real Space.`;
+    if (navigator.share) navigator.share({ title: "Real Space", text }).catch(() => undefined);
     else navigator.clipboard?.writeText(text);
   };
 
@@ -213,7 +213,7 @@ function App() {
           <div className="brand-mark"><Crosshair size={20} strokeWidth={1.5} /></div>
           <div>
             <p className="eyebrow">ORBITAL RESPONSE / 07</p>
-            <h1>SPACEPLANE <span>SCORE ATTACK</span></h1>
+            <h1>REAL <span>SPACE</span></h1>
           </div>
         </div>
         <div className="telemetry">
@@ -330,7 +330,7 @@ function App() {
         </div>
         <button className={`touch-fire ${touchFire ? "pressed" : ""}`} data-testid="button-touch-fire" onPointerDown={() => { setTouchFire(true); holdAction(" ", true); }} onPointerUp={() => { setTouchFire(false); holdAction(" ", false); }} onPointerCancel={() => { setTouchFire(false); holdAction(" ", false); }}><Zap size={21} /><span>FIRE</span></button>
       </div>
-      <footer className="footer-bar"><span>SP-07 / DEEP SPACE SCORE ATTACK</span><span>ARROW KEYS / WASD TO PILOT <b>·</b> SPACE TO FIRE <b>·</b> P TO PAUSE</span></footer>
+      <footer className="footer-bar"><span>RS-07 / REAL SPACE</span><span>ARROW KEYS / WASD TO PILOT <b>·</b> SPACE TO FIRE <b>·</b> P TO PAUSE</span></footer>
     </main>
   );
 }
